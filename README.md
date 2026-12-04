@@ -11,7 +11,7 @@ Java, Spring Boot, Spring Data JPA, PostgreSQL, HTML, CSS, JavaScript
 - перевірка даних на сервері
 
 ## Запуск
-1. Створити базу `coffee_shop` і виконати `database.sql`
+1. Створити базу `coffee_shop` і виконати `backend/database.sql`
 2. Задати змінну середовища `DB_PASSWORD`
 3. Запустити `BackendApplication`
 4. Відкрити http://localhost:8080
