@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>☕ Тепла Чашка</title>
+    <style>:root {
+        --bg: #f8f2ea;
+        --tx: #33231a;
+        --card: #fff;
+        --abg: #1c1410;
+        --atx: #f5ece2;
+        --acard: #2c211b;
+        --ac: #d9984f;
+        --on: #21140c;
+        --hero: linear-gradient(135deg, #3b2316, #9a6640)
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px
+    }
+
+    body {
+        font-family: system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--tx);
+        line-height: 1.6
+    }
+
+    body.alt {
+        --bg: var(--abg);
+        --tx: var(--atx);
+        --card: var(--acard)
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 6%;
+        box-shadow: 0 2px 14px #0002
+    }
+
+    nav {
+        display: flex;
+        gap: 22px
+    }
+
+    nav a {
+        color: inherit;
+        text-decoration: none
+    }
+
+    .tools {
+        display: flex;
+        gap: 8px
+    }
+
+    #burger {
+        display: none
+    }
+
+    button, input, select {
+        font: inherit;
+        border-radius: 10px;
+        border: 1px solid #8886;
+        padding: 10px 16px;
+        background: var(--card);
+        color: var(--tx)
+    }
+
+    button {
+        cursor: pointer
+    }
+
+    .btn, button.on {
+        background: var(--ac);
+        color: var(--on);
+        border-color: var(--ac);
+        text-decoration: none;
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 30px
+    }
+
+    .hero {
+        background: var(--hero);
+        color: #fff;
+        padding: 110px 6%;
+        text-align: center
+    }
+
+    h1 {
+        font-size: clamp(34px, 6vw, 64px);
+        line-height: 1.1;
+        margin-bottom: 18px
+    }
+
+    .hero .btn {
+        margin-top: 26px
+    }
+
+    section {
+        padding: 70px 6%;
+        max-width: 1150px;
+        margin: auto
+    }
+
+    h2 {
+        font-size: 34px;
+        text-align: center;
+        margin-bottom: 28px
+    }
+
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 28px
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px
+    }
+
+    .card {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 6px 22px #0001;
+        transition: transform .2s
+    }
+
+    .card:hover {
+        transform: translateY(-5px)
+    }
+
+    .icon {
+        font-size: 42px
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 14px;
+        gap: 8px
+    }
+
+    .box {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 26px;
+        max-width: 560px;
+        margin: auto;
+        display: grid;
+        gap: 14px
+    }
+
+    details {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 16px 20px;
+        max-width: 700px;
+        margin: 0 auto 12px
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: 600
+    }
+
+    .msg {
+        text-align: center;
+        min-height: 24px
+    }
+
+    footer {
+        text-align: center;
+        padding: 34px 6%;
+        border-top: 1px solid #8884
+    }
+
+    [hidden] {
+        display: none !important
+    }
+
+    @media (max-width: 700px) {
+        #burger {
+            display: block
+        }
+
+        nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg);
+            flex-direction: column;
+            padding: 18px 6%
+        }
+
+        nav.open {
+            display: flex
+        }
+
+        .hero {
+            padding: 70px 6%
+        }
+    }
+
+    .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        isolation: isolate
+    }
+
+    .hero canvas, .hero video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1
+    }
+
+    .hero video {
+        z-index: -2
+    }
+
+    .hero.hasvideo {
+        background: #000
+    }
+
+    .hero.hasvideo video {
+        opacity: .6
+    }
+
+    .hero h1 {
+        text-shadow: 0 6px 40px #0008;
+        animation: up .9s both
+    }
+
+    .hero p {
+        animation: up .9s .15s both
+    }
+
+    .hero .btn {
+        animation: up .9s .3s both;
+        box-shadow: 0 0 36px var(--ac)
+    }
+
+    @keyframes up {
+        from {
+            opacity: 0;
+            transform: translateY(34px)
+        }
+    }
+
+    header {
+        background: color-mix(in srgb, var(--bg) 72%, transparent);
+        backdrop-filter: blur(16px)
+    }
+
+    #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--ac);
+        z-index: 20;
+        width: 0
+    }
+
+    .card {
+        border: 1px solid #8883;
+        transition: transform .2s, box-shadow .2s, opacity .6s
+    }
+
+    .card:hover {
+        box-shadow: 0 18px 45px color-mix(in srgb, var(--ac) 35%, transparent)
+    }
+
+    .icon {
+        display: inline-block;
+        font-size: 54px;
+        animation: float 3s ease-in-out infinite
+    }
+
+    @keyframes float {
+        50% {
+            transform: translateY(-8px)
+        }
+    }
+
+    button {
+        transition: transform .15s, background .2s
+    }
+
+    button:hover {
+        transform: translateY(-2px)
+    }
+
+    button:active {
+        transform: scale(.95)
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--ac);
+        outline-offset: 2px
+    }
+
+    .reveal {
+        opacity: 0;
+        translate: 0 40px;
+        transition: opacity .7s, translate .7s
+    }
+
+    .reveal.show {
+        opacity: 1;
+        translate: 0 0
+    }
+
+    #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translate(-50%, 150px);
+        background: var(--ac);
+        color: var(--on);
+        padding: 12px 22px;
+        border-radius: 30px;
+        font-weight: 600;
+        z-index: 30;
+        transition: .35s;
+        visibility: hidden
+    }
+
+    #toast.show {
+        transform: translate(-50%, 0);
+        visibility: visible
+    }
+
+    .fab {
+        position: fixed;
+        right: 18px;
+        bottom: 88px;
+        z-index: 15;
+        box-shadow: 0 8px 28px #0006
+    }
+
+    @media (max-width: 700px) {
+        .hero {
+            min-height: 82vh
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation: none !important;
+            transition: none !important
+        }
+    }
+
+    .pic {
+        height: 170px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px
+    }
+
+    .pic img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 16px 14px #0005);
+        transition: transform .35s
+    }
+
+    .card:hover .pic img {
+        transform: scale(1.12) rotate(-3deg)
+    }
+    </style>
+</head>
+<body>
+<header><strong>☕ Тепла Чашка</strong>
+    <nav><a href="#menu">Меню</a><a href="#cart">Кошик</a><a href="#book">Бронювання</a><a href="#faq">Питання</a></nav>
+    <div class="tools">
+        <button id="theme" aria-label="Тема">🌓</button>
+        <button id="burger" aria-label="Меню">☰</button>
+    </div>
+</header>
+<div class="hero">
+    <video autoplay muted loop playsinline aria-hidden="true"></video>
+    <canvas aria-hidden="true"></canvas>
+    <h1>Кава, заради якої<br>варто прокинутися</h1>
+    <p>Оберіть напої, зберіть замовлення та забронюйте столик.</p><a class="btn" href="#menu">До меню</a></div>
+<section id="menu"><h2>Меню</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="list"></div>
+</section>
+<section id="cart"><h2>Кошик</h2>
+    <div class="box">
+        <div id="lines"></div>
+        <strong id="total"></strong>
+        <button id="clear">Очистити</button>
+    </div>
+</section>
+<a class="btn fab" href="#cart">🛒 <span id="count">0</span></a>
+<section id="book"><h2>Бронювання столика</h2>
+    <form class="box"><input id="name" placeholder="Ваше ім'я" required pattern=".*\S.*"><input type="date" id="date"
+                                                                                                required
+                                                                                                aria-label="Дата"><select
+            aria-label="Гості">
+        <option>1 гість</option>
+        <option>2 гості</option>
+        <option>4 гості</option>
+    </select>
+        <button class="btn">Надіслати</button>
+        <p class="msg" id="done"></p></form>
+</section>
+<section id="faq"><h2>Часті питання</h2>
+    <details>
+        <summary>Чи є рослинне молоко?</summary>
+        <p>Так, вівсяне та мигдальне.</p></details>
+    <details>
+        <summary>Чи можна з ноутбуком?</summary>
+        <p>Так, є Wi-Fi та розетки.</p></details>
+</section>
+<footer>Навчальний проєкт. Бренд вигаданий.</footer>
+<div id="bar"></div>
+<div id="toast" role="status"></div>
+<script>const items = [['Кава', 'Еспресо', 45, '☕'], ['Кава', 'Капучино', 70, '🥛'], ['Кава', 'Лате', 80, '🍮'], ['Напої', 'Матча', 95, '🍵'], ['Напої', 'Лимонад', 75, '🍋'], ['Десерти', 'Чизкейк', 110, '🍰'], ['Десерти', 'Круасан', 65, '🥐']];
+const files = ['espresso', 'cappuccino', 'latte', 'matcha', 'lemonade', 'cheesecake', 'croissant'];
+const card = (x, i) => `<div class="card"><div class="pic"><div class="icon">${x[3]}</div><img src="img/${files[i]}.png" alt="${x[1]}" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true" onerror="this.remove()"></div><h3>${x[1]}</h3><div class="row"><b>${x[2]} грн</b><button onclick="add(${i},1)">Додати</button></div></div>`;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const load = (k, d) => {
+    try {
+        return JSON.parse(localStorage.getItem(k)) ?? d
+    } catch {
+        return d
+    }
+};
+const save = (k, v) => {
+    try {
+        localStorage.setItem(k, JSON.stringify(v))
+    } catch {
+    }
+};
+$('#burger').onclick = () => $('nav').classList.toggle('open');
+$$('nav a').forEach(a => a.onclick = () => $('nav').classList.remove('open'));
+document.body.classList.toggle('alt', load('theme', false));
+$('#theme').onclick = () => save('theme', document.body.classList.toggle('alt'));
+
+function render(f) {
+    $('#list').innerHTML = items.map((x, i) => f === 'Усе' || x[0] === f ? card(x, i) : '').join('')
+}
+
+$('#filters').innerHTML = ['Усе', ...new Set(items.map(x => x[0]))].map((c, i) => `<button class="${i ? '' : 'on'}">${c}</button>`).join('');
+$$('#filters button').forEach(b => b.onclick = () => {
+    $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
+    render(b.textContent)
+});
+render('Усе');
+$('form').onsubmit = async e => {
+    e.preventDefault();
+    const form = e.target;
+    try {
+        const response = await fetch('/api/bookings', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                name: $('#name').value.trim(),
+                bookingDate: $('#date').value,
+                guests: parseInt($('#book select').value)
+            })
+        });
+        if (!response.ok) throw new Error(response.status);
+        $('#done').textContent = 'Дякуємо! Бронювання збережено.';
+        form.reset();
+    } catch (error) {
+        $('#done').textContent = 'Не вдалося зберегти. Спробуйте ще раз.';
+    }
+};
+let cart = load('cart', {});
+
+function add(i, n) {
+    if (n > 0) toast(items[i][1] + ' у кошику ✓');
+    cart[i] = (cart[i] || 0) + n;
+    if (cart[i] < 1) delete cart[i];
+    draw()
+}
+
+function draw() {
+    save('cart', cart);
+    $('#count').textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+    let s = 0;
+    $('#lines').innerHTML = Object.entries(cart).map(([i, n]) => {
+        s += items[i][2] * n;
+        return `<div class="row"><span>${items[i][1]} × ${n}</span><span><button onclick="add(${i},-1)">−</button> <button onclick="add(${i},1)">+</button></span></div>`
+    }).join('') || 'Кошик порожній';
+    $('#total').textContent = 'Разом: ' + s + ' грн'
+}
+
+$('#clear').onclick = () => {
+    cart = {};
+    draw()
+};
+draw();
+$('#date').min = new Date().toLocaleDateString('sv');
+const VIDEO = 'coffee.mp4';
+
+function DRAW(t) {
+    P.forEach((p, i) => {
+        p.y -= .5 + p.r * .3;
+        p.x += Math.sin(t / 900 + p.a) * .6;
+        if (Math.hypot(p.x - mx, p.y - my) < 110) p.x += (p.x - mx) / 22;
+        if (p.y < -60) {
+            p.y = H + 60;
+            p.x = Math.random() * W
+        }
+        const R = p.r * 16, g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+        g.addColorStop(0, 'rgba(255,225,190,.16)');
+        g.addColorStop(1, 'rgba(255,225,190,0)');
+        c.fillStyle = g;
+        c.fillRect(p.x - R, p.y - R, R * 2, R * 2);
+        if (i % 5 === 0) {
+            c.save();
+            c.translate((p.x * 1.7) % W, p.y);
+            c.rotate(p.a + t / 1500);
+            c.fillStyle = 'rgba(235,170,100,.75)';
+            c.beginPath();
+            c.ellipse(0, 0, p.r * 4, p.r * 6, 0, 0, 7);
+            c.fill();
+            c.strokeStyle = '#3b2316';
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(0, -p.r * 5);
+            c.quadraticCurveTo(p.r * 3, 0, 0, p.r * 5);
+            c.stroke();
+            c.restore()
+        }
+    })
+}
+
+const hero = $('.hero'), cv = hero.querySelector('canvas'), c = cv.getContext('2d'),
+    calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vid = hero.querySelector('video');
+vid.onloadeddata = () => hero.classList.add('hasvideo');
+if (!calm) vid.src = VIDEO;
+let W, H, P = [], mx = -999, my = -999;
+
+function size() {
+    W = cv.width = hero.clientWidth;
+    H = cv.height = hero.clientHeight;
+    P = Array.from({length: Math.min(110, W / 11 | 0)}, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: Math.random() - .5,
+        vy: Math.random() - .5,
+        r: Math.random() * 2 + 1,
+        a: Math.random() * 6
+    }))
+}
+
+hero.onpointermove = e => {
+    const b = hero.getBoundingClientRect();
+    mx = e.clientX - b.left;
+    my = e.clientY - b.top
+};
+hero.onpointerleave = () => mx = my = -999;
+addEventListener('resize', size);
+size();
+
+function frame(t) {
+    c.clearRect(0, 0, W, H);
+    DRAW(t);
+    if (!calm) requestAnimationFrame(frame)
+}
+
+requestAnimationFrame(frame);
+const io = new IntersectionObserver(a => a.forEach(e => {
+    if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target)
+    }
+}), {threshold: .08});
+$$('section').forEach(s => {
+    s.classList.add('reveal');
+    io.observe(s)
+});
+addEventListener('scroll', () => $('#bar').style.width = scrollY / (document.documentElement.scrollHeight - innerHeight) * 100 + '%');
+document.addEventListener('pointermove', e => {
+    const k = e.target.closest('.card');
+    if (!k || calm || e.pointerType !== 'mouse') return;
+    const b = k.getBoundingClientRect();
+    k.style.transform = `perspective(700px) rotateY(${(e.clientX - b.left - b.width / 2) / 18}deg) rotateX(${-(e.clientY - b.top - b.height / 2) / 18}deg)`;
+    k.onpointerleave = () => k.style.transform = ''
+});
+let tm;
+
+function toast(s) {
+    const t = $('#toast');
+    t.textContent = s;
+    t.classList.add('show');
+    clearTimeout(tm);
+    tm = setTimeout(() => t.classList.remove('show'), 1800)
+}
+const icons={espresso:'☕',cappuccino:'🥛',latte:'🍮',matcha:'🍵',lemonade:'🍋',cheesecake:'🍰',croissant:'🥐'};
+
+fetch('/api/products')
+    .then(response => response.json())
+    .then(data => {
+        items.splice(0, items.length, ...data.map(p => [p.category, p.name, p.price, icons[p.image] || '☕']));
+        files.splice(0, files.length, ...data.map(p => p.image));
+        render('Усе');
+        draw();
+    })
+    .catch(error => console.error('Меню не завантажилось', error));
+</script>
+</body>
+</html>
